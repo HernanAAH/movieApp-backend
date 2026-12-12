@@ -11,6 +11,7 @@ import java.util.List;
 
 import org.bson.types.ObjectId;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -42,5 +43,11 @@ public class MovieController {
     public ResponseEntity<MovieDTO> postMovie(@RequestBody MovieDTO dto) {
         MovieDTO creado = movieService.saveMovie(dto);
         return ResponseEntity.created(URI.create("/movies/" + creado.getImdbId())).body(creado);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteMovieById(ObjectId id){
+        movieService.deleteMovieById(id);
+        return ResponseEntity.noContent().build();
     }
 }
