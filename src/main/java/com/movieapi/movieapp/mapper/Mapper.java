@@ -1,7 +1,9 @@
 package com.movieapi.movieapp.mapper;
 
 import com.movieapi.movieapp.dto.MovieDTO;
+import com.movieapi.movieapp.dto.ReviewDTO;
 import com.movieapi.movieapp.model.Movie;
+import com.movieapi.movieapp.model.Review;
 
 public class Mapper {
 
@@ -16,5 +18,15 @@ public class Mapper {
                     .title(movie.getTitle())
                     .releaseDate(movie.getReleaseDate())
                     .build();
+    }
+
+    public static ReviewDTO toDto(Review review){
+        if(review ==  null){
+            return null;
+        }
+
+        return ReviewDTO.builder()
+                .body(review.getBody())
+                .build();
     }
 }
