@@ -14,7 +14,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Document ( collation = "movies")
+@Document ( collection = "movies")
 @Builder 
 @Getter @Setter 
 @NoArgsConstructor 

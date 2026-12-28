@@ -15,7 +15,7 @@ import lombok.Setter;
 @Getter @Setter 
 @NoArgsConstructor 
 @AllArgsConstructor 
-@Document (collation = "reviews")
+@Document (collection = "reviews")
 public class Review {
 
     @Id
